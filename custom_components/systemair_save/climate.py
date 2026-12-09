@@ -61,7 +61,7 @@ class SystemairSaveClimate(SystemairSaveEntity, ClimateEntity):
     """The ventilation unit as a thermostat (setpoint level + fan speed)."""
 
     _attr_name = None  # primary entity -> takes the device's name
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes: ClassVar[list[HVACMode]] = [HVACMode.OFF, HVACMode.FAN_ONLY]
     _attr_fan_modes: ClassVar[list[str]] = [
         FAN_OFF,
@@ -94,12 +94,12 @@ class SystemairSaveClimate(SystemairSaveEntity, ClimateEntity):
         return max(levels) if levels else _FALLBACK_MAX_TEMP
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the extract air temperature (the air leaving the dwelling)."""
         return self.coordinator.device.sensors.extract_air
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the resulting supply air temperature setpoint."""
         return self._ventilation.temperature_setpoint
 
